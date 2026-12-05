@@ -22,7 +22,9 @@ covid<-function(country_region="Greece"){
   covid_c<-reshape2::melt(confirmed,id.vars=c("Province/State","Country/Region","Lat","Long"),variable.name="Date",value.name="Confirmed")
   covid_d<-reshape2::melt(deaths,id.vars=c("Province/State","Country/Region","Lat","Long"),variable.name="Date",value.name="Deaths")
   covid_all<-merge(covid_c,covid_d,all=TRUE,by=c("Province/State","Country/Region","Date","Lat","Long"))
-  covid_all<-transform(covid_all,Days=as.numeric(strftime(as.Date(covid_all$Date,format='%m/%d/%Y'),'%j')))
+  # the dates come as column names such as 1/22/20: as dates, plotly draws a date axis
+  covid_all$Date<-as.Date(as.character(covid_all$Date),format="%m/%d/%y")
+  covid_all<-transform(covid_all,Days=as.numeric(strftime(covid_all$Date,'%j')))
   names(covid_all)<-make.names(names(covid_all))
   
   ui<-tagList(tags$head(tags$script('
