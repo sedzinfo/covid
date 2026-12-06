@@ -89,7 +89,7 @@ The cumulative confirmed infections and deaths of Greece, from January
 Size](https://img.shields.io/github/repo-size/sedzinfo/covid)![Open
 Issues](https://img.shields.io/github/issues/sedzinfo/covid)![Forks](https://img.shields.io/github/forks/sedzinfo/covid)![Last
 Commit](https://img.shields.io/github/last-commit/sedzinfo/covid)![Contributors](https://img.shields.io/github/contributors/sedzinfo/covid)![License](https://img.shields.io/github/license/sedzinfo/covid)![Workflow
-Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/covid/build-tarball.yml)
+Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/covid/build-tarball.yml)![R-CMD-check](https://github.com/sedzinfo/covid/actions/workflows/R-CMD-check.yaml/badge.svg)
 
 # Package index
 
