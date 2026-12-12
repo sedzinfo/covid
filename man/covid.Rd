@@ -13,7 +13,7 @@ covid(country_region = "Greece")
 COVID-19 time series
 }
 \examples{
-if (interactive()) covid(country_region="Germany")
-if (interactive()) covid(country_region="Greece")
+if (interactive()) covid(country_region = "Germany")
+if (interactive()) covid(country_region = "Greece")
 }
 \keyword{covid}
