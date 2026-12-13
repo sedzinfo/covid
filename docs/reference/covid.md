@@ -17,6 +17,6 @@ covid(country_region = "Greece")
 ## Examples
 
 ``` r
-if (interactive()) covid(country_region="Germany")
-if (interactive()) covid(country_region="Greece")
+if (interactive()) covid(country_region = "Germany")
+if (interactive()) covid(country_region = "Greece")
 ```
