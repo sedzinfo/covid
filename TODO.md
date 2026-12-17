@@ -27,6 +27,5 @@
   - five packages in `Depends`, which belong in `Imports`;
   - lowercase `Title` and `Description`;
   - `LazyData: true` without a `data/` folder;
-  - a hand-written `Author` and `Maintainer` next to `Authors@R`;
-  - a maintainer address that differs from the other packages.
+  - a hand-written `Author` and `Maintainer` next to `Authors@R`.
 - No tests and no `NEWS.md`. The version is still 0.0.0.9000.
