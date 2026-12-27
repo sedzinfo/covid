@@ -7,7 +7,7 @@
   "ga is not defined", the plot has no title, and the hover dates are yy-mm-dd. Redeploy it
   from the repository.
 
-## App ([R/run_shiny.R](R/run_shiny.R))
+## README
 
-- **Legend over the title**: in a low window, such as a phone held sideways (844 x 390), the
-  legend (`y = 1.2`, line 71) covers the name of the country.
+- **Screenshot**: `man/figures/covid1.png` shows the legend above the name of the country. Since
+  the legend was fixed, the name comes first: take the picture again.

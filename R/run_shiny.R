@@ -65,10 +65,12 @@ covid <- function(country_region = "Greece") {
         type = "scatter"
       ) %>%
         plotly::add_trace(y = ~ temp_country$Deaths, name = "Deaths", mode = "markers") %>%
+        # in pixels, so that they stay apart in a low window: the title at the top edge and the
+        # legend right above the plot
         plotly::layout(
-          title = unique(input$country),
-          margin = list(l = 50, r = 50, b = 50, t = 50, pad = 0),
-          legend = list(orientation = "h", xanchor = "center", x = .5, y = 1.2),
+          title = list(text = unique(input$country), y = 1, yref = "container", yanchor = "top", pad = list(t = 10)),
+          margin = list(l = 50, r = 50, b = 50, t = 70, pad = 0),
+          legend = list(orientation = "h", xanchor = "center", x = .5, yanchor = "bottom", y = 1),
           xaxis = list(title = "Date")
         )
     })

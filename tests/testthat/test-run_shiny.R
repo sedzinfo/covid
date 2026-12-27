@@ -37,7 +37,7 @@ test_that("the plot adds up the provinces of a country, day by day", {
   shiny::testServer(get_test_server(app = covid()), {
     session$setInputs(country = "Australia")
     chart <- jsonlite::fromJSON(output$plot_country, simplifyVector = FALSE)$x
-    expect_equal(chart$layout$title, "Australia")
+    expect_equal(chart$layout$title$text, "Australia")
     expect_equal(vapply(chart$data, function(trace) trace$name, ""), c("Infections", "Deaths"))
     expect_equal(unlist(chart$data[[1]]$x), c("2020-01-22", "2020-01-23"))
     expect_equal(unlist(chart$data[[1]]$y), c(3, 30))
@@ -51,7 +51,7 @@ test_that("the plot follows the country that is picked", {
     session$setInputs(country = "Australia")
     session$setInputs(country = "Greece")
     chart <- jsonlite::fromJSON(output$plot_country, simplifyVector = FALSE)$x
-    expect_equal(chart$layout$title, "Greece")
+    expect_equal(chart$layout$title$text, "Greece")
     expect_equal(unlist(chart$data[[1]]$y), c(5, 50))
   })
 })
