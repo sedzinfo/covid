@@ -33,31 +33,10 @@
 
 <div id="todo" class="section level1">
 
-<div class="section level2">
-<h2 id="live-app">Live app<a class="anchor" aria-label="anchor" href="#live-app"></a></h2>
-<ul><li>
-<strong>The app on shinyapps.io is a 2021-22 build</strong>, older than the repository: a dead Universal Analytics tag (UA-167708355-1, set on shinyapps.io, not in the code) makes every click log “ga is not defined”, the plot has no title, and the hover dates are yy-mm-dd. Redeploy it from the repository.</li>
-</ul></div>
-<div class="section level2">
-<h2 id="app-rrun_shinyr">App (<a href="R/run_shiny.R">R/run_shiny.R</a>)<a class="anchor" aria-label="anchor" href="#app-rrun_shinyr"></a></h2>
-<ul><li>
-<strong>Deaths are flattened</strong>: confirmed cases and deaths share one y axis, so deaths look like zero.</li>
-<li>
-<strong>Resize script</strong>: lines 36 and 41 call <code>Shiny.onInputChange()</code> before Shiny has loaded, a TypeError on phones. <code>Shiny.onInputChange()</code> is also the old name of <code>Shiny.setInputValue()</code>.</li>
-<li>
-<strong>Plot size</strong>: the plot takes the size of the window, but sits in a 400 px <code>plotlyOutput()</code> box, which it overflows.</li>
-<li>
-<strong><code>Days</code> column</strong> (line 27): computed but never used.</li>
-</ul></div>
-<div class="section level2">
-<h2 id="site">Site<a class="anchor" aria-label="anchor" href="#site"></a></h2>
-<ul><li>
-<code>docs/</code> still shows version 0.0.0.9000 and has no news page: run <code>generate_package.R</code>.</li>
-</ul></div>
+<p>Nothing left to do.</p>
 </div>
 
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
-    </nav></aside></div>
+  </main></div>
 
 
     <footer><div class="pkgdown-footer-left">
