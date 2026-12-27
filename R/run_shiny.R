@@ -40,7 +40,7 @@ covid <- function(country_region = "Greece") {
       ),
       circle = FALSE, status = "info",
       icon = icon("info"),
-      width = "500px",
+      width = "calc(min(400px, 100vw - 30px))",
       inline = TRUE,
       tooltip = shinyWidgets::tooltipOptions(title = "Click!")
     ),

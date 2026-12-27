@@ -11,5 +11,3 @@
 
 - **Legend over the title**: in a low window, such as a phone held sideways (844 x 390), the
   legend (`y = 1.2`, line 71) covers the name of the country.
-- **Country list on phones**: its menu is 500 px wide (line 43), so on a 390 px screen the
-  right side is cut off.
