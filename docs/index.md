@@ -40,12 +40,7 @@ installs the packages covid needs.
 
 #### From R-universe (recommended)
 
-``` r
-install.packages(
-  "covid",
-  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
-)
-```
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(`` `` ``"covid"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
 
 [R-universe](https://sedzinfo.r-universe.dev/covid) builds covid from
 this repository after every change, ready to install on Windows, macOS
@@ -53,10 +48,7 @@ and Linux, and CRAN provides the packages it needs.
 
 #### From GitHub
 
-``` r
-install.packages("pak")   # once
-pak::pak("sedzinfo/covid")
-```
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"sedzinfo/covid"``)`
 
 #### From the release tarball
 
@@ -64,10 +56,7 @@ The [latest
 release](https://github.com/sedzinfo/covid/releases/tag/latest) has the
 source tarball and the PDF manual, rebuilt from `main` on every change:
 
-``` r
-install.packages("pak")   # once
-pak::pak("url::https://github.com/sedzinfo/covid/releases/download/latest/covid_0.0.0.9000.tar.gz")
-```
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"url::https://github.com/sedzinfo/covid/releases/download/latest/covid_0.1.0.tar.gz"``)`
 
 #### From a clone of the repository
 
@@ -78,17 +67,11 @@ plain clone with [Git](https://git-scm.com/downloads) has everything:
 git clone https://github.com/sedzinfo/covid.git
 ```
 
-``` r
-install.packages("pak")   # once
-pak::local_install("path/to/covid")
-```
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`local_install`](https://pak.r-lib.org/reference/local_install.html)`(``"path/to/covid"``)`
 
 ## Usage
 
-``` r
-library(covid)
-covid()
-```
+[`library`](https://rdrr.io/r/base/library.html)`(`[`covid`](https://sedzinfo.github.io/covid/)`)`` `[`covid`](https://sedzinfo.github.io/covid/reference/covid.md)`(``)`
 
 ## Screenshots
 

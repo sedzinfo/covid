@@ -25,7 +25,6 @@ covid <- function(country_region = "Greece") {
   covid_all <- merge(covid_c, covid_d, all = TRUE, by = c("Province/State", "Country/Region", "Date", "Lat", "Long"))
   # the dates come as column names such as 1/22/20: as dates, plotly draws a date axis
   covid_all$Date <- as.Date(as.character(covid_all$Date), format = "%m/%d/%y")
-  covid_all <- transform(covid_all, Days = as.numeric(strftime(covid_all$Date, "%j")))
   names(covid_all) <- make.names(names(covid_all))
 
   ui <- tagList(

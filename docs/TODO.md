@@ -18,15 +18,8 @@
 - **Plot size**: the plot takes the size of the window, but sits in a
   400 px `plotlyOutput()` box, which it overflows.
 - **`Days` column** (line 27): computed but never used.
-- **Country picker**: hidden behind an “info” icon button (line 56).
-- **`options(scipen = 999)`** (line 18) is never set back.
-  golemworldbank and golemenviro restore it in `onStop()`.
 
-## Package
+## Site
 
-- **DESCRIPTION**:
-  - five packages in `Depends`, which belong in `Imports`;
-  - lowercase `Title` and `Description`;
-  - `LazyData: true` without a `data/` folder;
-  - a hand-written `Author` and `Maintainer` next to `Authors@R`.
-- No tests and no `NEWS.md`. The version is still 0.0.0.9000.
+- `docs/` still shows version 0.0.0.9000 and has no news page: run
+  `generate_package.R`.

@@ -16,8 +16,3 @@
   `Shiny.setInputValue()`.
 - **Plot size**: the plot takes the size of the window, but sits in a 400 px `plotlyOutput()`
   box, which it overflows.
-- **`Days` column** (line 27): computed but never used.
-
-## Site
-
-- `docs/` still shows version 0.0.0.9000 and has no news page: run `generate_package.R`.

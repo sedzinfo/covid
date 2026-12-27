@@ -1,6 +1,7 @@
-# COVID-19 time series
+# Plot COVID-19 time series
 
-COVID-19 time series
+Starts a shiny app that plots the running totals of confirmed COVID-19
+infections and deaths of a country.
 
 ## Usage
 
@@ -12,7 +13,11 @@ covid(country_region = "Greece")
 
 - country_region:
 
-  country
+  country shown when the app starts
+
+## Value
+
+shiny app object
 
 ## Examples
 
