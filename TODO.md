@@ -9,10 +9,7 @@
 
 ## App ([R/run_shiny.R](R/run_shiny.R))
 
-- **Deaths are flattened**: confirmed cases and deaths share one y axis, so deaths look like
-  zero.
-- **Resize script**: lines 36 and 41 call `Shiny.onInputChange()` before Shiny has loaded, a
-  TypeError on phones. `Shiny.onInputChange()` is also the old name of
-  `Shiny.setInputValue()`.
-- **Plot size**: the plot takes the size of the window, but sits in a 400 px `plotlyOutput()`
-  box, which it overflows.
+- **Legend over the title**: in a low window, such as a phone held sideways (844 x 390), the
+  legend (`y = 1.2`, line 71) covers the name of the country.
+- **Country list on phones**: its menu is 500 px wide (line 43), so on a 390 px screen the
+  right side is cut off.

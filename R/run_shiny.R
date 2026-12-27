@@ -27,39 +27,25 @@ covid <- function(country_region = "Greece") {
   covid_all$Date <- as.Date(as.character(covid_all$Date), format = "%m/%d/%y")
   names(covid_all) <- make.names(names(covid_all))
 
-  ui <- tagList(
-    tags$head(tags$script('
-                        var dimension=[0,0];
-                        $(document).on("shiny:connected",function(e) {
-                        dimension[0]=window.innerWidth;
-                        dimension[1]=window.innerHeight;
-                        Shiny.onInputChange("dimension",dimension);
-                        });
-                        $(window).resize(function(e) {
-                        dimension[0]=window.innerWidth;
-                        dimension[1]=window.innerHeight;
-                        Shiny.onInputChange("dimension",dimension);
-                        });
-                        ')),
-    fluidPage(
-      shinyWidgets::dropdownButton(
-        selectInput(
-          inputId = "country",
-          label = "Country",
-          choices = sort(unique(covid_all$Country.Region)),
-          selected = c(country_region),
-          selectize = FALSE,
-          size = 20,
-          width = "100%"
-        ),
-        circle = FALSE, status = "info",
-        icon = icon("info"),
-        width = "500px",
-        inline = TRUE,
-        tooltip = shinyWidgets::tooltipOptions(title = "Click!")
+  ui <- fluidPage(
+    shinyWidgets::dropdownButton(
+      selectInput(
+        inputId = "country",
+        label = "Country",
+        choices = sort(unique(covid_all$Country.Region)),
+        selected = c(country_region),
+        selectize = FALSE,
+        size = 20,
+        width = "100%"
       ),
-      plotly::plotlyOutput("plot_country", width = "100%")
-    )
+      circle = FALSE, status = "info",
+      icon = icon("info"),
+      width = "500px",
+      inline = TRUE,
+      tooltip = shinyWidgets::tooltipOptions(title = "Click!")
+    ),
+    # the plot fills the window, apart from 50 px for the button above it
+    plotly::plotlyOutput("plot_country", width = "100%", height = "calc(100vh - 50px)")
   )
 
   server <- function(input, output) {
@@ -76,9 +62,7 @@ covid <- function(country_region = "Greece") {
         ),
         name = "Infections",
         mode = "markers",
-        type = "scatter",
-        width = (as.numeric(input$dimension[1]) - 30),
-        height = (as.numeric(input$dimension[2]) - 50)
+        type = "scatter"
       ) %>%
         plotly::add_trace(y = ~ temp_country$Deaths, name = "Deaths", mode = "markers") %>%
         plotly::layout(
