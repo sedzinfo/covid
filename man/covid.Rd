@@ -2,15 +2,18 @@
 % Please edit documentation in R/run_shiny.R
 \name{covid}
 \alias{covid}
-\title{COVID-19 time series}
+\title{Plot COVID-19 time series}
 \usage{
 covid(country_region = "Greece")
 }
 \arguments{
-\item{country_region}{country}
+\item{country_region}{country shown when the app starts}
+}
+\value{
+shiny app object
 }
 \description{
-COVID-19 time series
+Starts a shiny app that plots the running totals of confirmed COVID-19 infections and deaths of a country.
 }
 \examples{
 if (interactive()) covid(country_region = "Germany")

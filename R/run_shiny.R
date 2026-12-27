@@ -1,8 +1,10 @@
 ##########################################################################################
-# COVID-19 TIME SERIES
+# PLOT COVID-19 TIME SERIES
 ##########################################################################################
-#' @title COVID-19 time series
-#' @param country_region country
+#' @title Plot COVID-19 time series
+#' @description Starts a shiny app that plots the running totals of confirmed COVID-19 infections and deaths of a country.
+#' @param country_region country shown when the app starts
+#' @return shiny app object
 #' @import shiny
 #' @importFrom utils read.csv
 #' @importFrom shinyWidgets dropdownButton tooltipOptions
@@ -15,9 +17,8 @@
 #' if (interactive()) covid(country_region = "Germany")
 #' if (interactive()) covid(country_region = "Greece")
 covid <- function(country_region = "Greece") {
-  options(scipen = 999)
-  confirmed <- read.csv("https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_confirmed_global.csv", stringsAsFactors = FALSE, check.names = FALSE)
-  deaths <- read.csv("https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_deaths_global.csv", stringsAsFactors = FALSE, check.names = FALSE)
+  confirmed <- utils::read.csv("https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_confirmed_global.csv", stringsAsFactors = FALSE, check.names = FALSE)
+  deaths <- utils::read.csv("https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_deaths_global.csv", stringsAsFactors = FALSE, check.names = FALSE)
 
   covid_c <- reshape2::melt(confirmed, id.vars = c("Province/State", "Country/Region", "Lat", "Long"), variable.name = "Date", value.name = "Confirmed")
   covid_d <- reshape2::melt(deaths, id.vars = c("Province/State", "Country/Region", "Lat", "Long"), variable.name = "Date", value.name = "Deaths")
@@ -63,9 +64,9 @@ covid <- function(country_region = "Greece") {
   )
 
   server <- function(input, output) {
-    output$plot_country <- renderPlotly({
+    output$plot_country <- plotly::renderPlotly({
       temp_country <- plyr::ddply(covid_all[covid_all$Country.Region %in% input$country, ], c("Date", "Country.Region"), plyr::numcolwise(sum, na.rm = TRUE))
-      plot_ly(temp_country,
+      plotly::plot_ly(temp_country,
         x = ~Date,
         y = ~Confirmed,
         text = ~ paste0(
@@ -80,8 +81,8 @@ covid <- function(country_region = "Greece") {
         width = (as.numeric(input$dimension[1]) - 30),
         height = (as.numeric(input$dimension[2]) - 50)
       ) %>%
-        add_trace(y = ~ temp_country$Deaths, name = "Deaths", mode = "markers") %>%
-        layout(
+        plotly::add_trace(y = ~ temp_country$Deaths, name = "Deaths", mode = "markers") %>%
+        plotly::layout(
           title = unique(input$country),
           margin = list(l = 50, r = 50, b = 50, t = 50, pad = 0),
           legend = list(orientation = "h", xanchor = "center", x = .5, y = 1.2),
@@ -90,5 +91,12 @@ covid <- function(country_region = "Greece") {
     })
   }
 
-  shinyApp(ui = ui, server = server)
+  # numbers are written in full, not as 1e+05, while the app runs
+  on_start <- function() {
+    old_options <- options(scipen = 999)
+    onStop(function() options(old_options))
+  }
+
+  result <- shinyApp(ui = ui, server = server, onStart = on_start)
+  return(result)
 }

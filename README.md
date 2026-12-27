@@ -55,7 +55,7 @@ The [latest release](https://github.com/sedzinfo/covid/releases/tag/latest) has 
 
 ```r
 install.packages("pak")   # once
-pak::pak("url::https://github.com/sedzinfo/covid/releases/download/latest/covid_0.0.0.9000.tar.gz")
+pak::pak("url::https://github.com/sedzinfo/covid/releases/download/latest/covid_0.1.0.tar.gz")
 ```
 
 #### From a clone of the repository
